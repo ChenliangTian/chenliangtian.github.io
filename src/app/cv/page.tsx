@@ -1,7 +1,7 @@
-import { Header } from "@/components/Header";
-import { Download, Mail, Phone, MapPin, ExternalLink } from "lucide-react";
-import Link from "next/link";
 import type { Metadata } from "next";
+import { AcademicPage, InkRule } from "@/components/ink/AcademicPage";
+import { InkArt } from "@/components/ink/InkArt";
+import { InkIcon } from "@/components/ink/InkIcon";
 
 export const metadata: Metadata = {
   title: "Curriculum Vitae",
@@ -9,55 +9,81 @@ export const metadata: Metadata = {
     "Academic CV of Chenliang Tian — PhD Student in Computer Science & Engineering at Washington University in St. Louis.",
 };
 
-// ───── Data ───────────────────────────────────────────────────────────────────
-
-type Publication = {
-  authors: string;
-  title: string;
-  venue: string;
-  details?: string;
-  year: string;
-};
-
-const publications: Publication[] = [
+const publications = [
   {
+    date: "2026",
+    title: "Q-REFINE: A Quantum Datacenter Design Optimization Framework",
     authors:
-      "C. Tian, Z. Yang, R. Jain, R. Kompella, R. Nejabati, E. Kaur, A. Erbad, M. Abdallah, and M. Hamdi",
+      "C. Tian, R. Jain, R. Nejabati, E. Kaur, R. Kompella, A. Erbad, and M. Abdallah",
+    citation: "IEEE Transactions on Quantum Engineering, 2026.",
+    url: "https://doi.org/10.1109/TQE.2026.3744686",
+  },
+  {
+    date: "Sep. 2026",
+    title: "Quantum Error Correction Survey",
+    authors:
+      "M. E. H. Mahmud, R. Jain, Z. Yang, C. Tian, R. Kompella, R. Nejabati, E. Kaur, A. Erbad, and M. M. Abdallah",
+    citation: "IEEE Access, vol. 14, pp. 154233–154277.",
+    url: "https://doi.org/10.1109/ACCESS.2026.3737721",
+  },
+  {
+    date: "Aug. 2026",
     title:
       "RADAR-Q: Resource-Aware Distributed Asynchronous Routing for Entanglement Distribution in Multi-Tenant Quantum Networks",
-    venue: "5th International Conference on Innovations in Computing Research (ICR'26)",
-    details: "Berlin, Germany",
-    year: "Aug. 2026",
-  },
-  {
     authors:
-      "C. Tian, Z. Yang, R. Kompella, A. Erbad, R. Nejabati, M. Hamdi, R. Jain, E. Kaur, and M. Abdallah",
-    title: "Asynchronous Routing for Multipartite Entanglement in Quantum Networks",
-    venue:
-      "Proc. 2026 IEEE 16th Annual Computing and Communication Workshop and Conference (CCWC)",
-    details: "Las Vegas, NV, USA, pp. 533–541",
-    year: "2026",
+      "C. Tian, Z. Yang, R. Jain, R. Kompella, R. Nejabati, E. Kaur, A. Erbad, M. Abdallah, and M. Hamdi",
+    citation:
+      "5th International Conference on Innovations in Computing Research (ICR’26), Berlin, Germany. Lecture Notes in Networks and Systems, vol. 2074, pp. 487–501 (2027 proceedings).",
+    url: "https://doi.org/10.1007/978-3-032-32636-2_41",
   },
   {
+    date: "Jul. 2026",
+    title:
+      "Resource Management for Distributed Quantum Computing in Quantum Data Centers",
+    authors:
+      "Z. Yang, C. Tian, R. Jain, R. Kompella, R. Nejabati, M. Hamdi, A. Erbad, H. Shapourian, and L. Yang",
+    citation: "IEEE Access, vol. 14, pp. 101381–101397.",
+    url: "https://doi.org/10.1109/ACCESS.2026.3709173",
+  },
+  {
+    date: "Jan. 2026",
+    title:
+      "Asynchronous Routing for Multipartite Entanglement in Quantum Networks",
+    authors:
+      "C. Tian, Z. Yang, R. Jain, R. Kompella, R. Nejabati, E. Kaur, A. Erbad, M. Hamdi, and M. Abdallah",
+    citation:
+      "Proc. 2026 IEEE 16th Annual Computing and Communication Workshop and Conference (CCWC), Las Vegas, NV, USA, pp. 533–541.",
+    url: "https://doi.org/10.1109/CCWC67433.2026.11393739",
+  },
+  {
+    date: "2025",
+    title: "Effective Scheduling for Quantum Data Centers",
     authors:
       "Z. Yang, C. Tian, R. Jain, R. Kompella, R. Nejabati, M. Hamdi, A. Erbad, and H. Shapourian",
-    title: "Effective Scheduling for Quantum Data Centers",
-    venue: "Proc. 2025 IEEE International Conference on Quantum Computing and Engineering (QCE)",
-    details: "pp. 454–455",
-    year: "2025",
+    citation:
+      "Proc. 2025 IEEE International Conference on Quantum Computing and Engineering (QCE), vol. 2, pp. 454–455.",
+    url: "https://doi.org/10.1109/QCE65121.2025.10392",
+  },
+  {
+    date: "Oct. 2022",
+    title:
+      "A Cross-platform Errand Service Application for Campus with a Dual-user Identity Model",
+    authors: "C. Tian, X. Fang, X. Yang, and Y. Wang",
+    citation:
+      "Proc. 2022 IEEE 13th International Conference on Software Engineering and Service Science (ICSESS), Beijing, China, pp. 155–160.",
+    url: "https://doi.org/10.1109/ICSESS54813.2022.9930264",
   },
 ];
-
 function renderAuthors(authors: string) {
-  return authors.split(/(C\. Tian)/g).map((part, i) =>
-    part === "C. Tian" ? (
-      <strong key={i} className="font-bold text-foreground">
-        {part}
-      </strong>
-    ) : (
-      <span key={i}>{part}</span>
-    )
-  );
+  return authors
+    .split(/(C\. Tian)/g)
+    .map((part, i) =>
+      part === "C. Tian" ? (
+        <strong key={i}>{part}</strong>
+      ) : (
+        <span key={i}>{part}</span>
+      ),
+    );
 }
 
 type Education = {
@@ -143,12 +169,14 @@ const industry: Experience[] = [
 const awards = [
   {
     name: "1st Prize (Top 11 / 10000+)",
-    detail: "Pan-Pearl River Delta Region+ University Student IT FYP Competition",
+    detail:
+      "Pan-Pearl River Delta Region+ University Student IT FYP Competition",
     year: "2021",
   },
   {
     name: "3rd Prize",
-    detail: "Challenge Cup National Undergraduate Curricular Academic Science and Technology Contest",
+    detail:
+      "Challenge Cup National Undergraduate Curricular Academic Science and Technology Contest",
     year: "2022",
   },
   {
@@ -175,308 +203,26 @@ const languages = [
   { name: "Cantonese", level: "Working Proficient" },
 ];
 
-// ───── Layout primitives ─────────────────────────────────────────────────────
-
-function ChapterHead({
-  numeral,
-  eyebrow,
-  title,
-  lede,
-}: {
-  numeral: string;
-  eyebrow: string;
-  title: string;
-  lede?: string;
-}) {
-  return (
-    <header className="mb-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-baseline">
-      <div className="md:col-span-3">
-        <p className="font-display text-6xl md:text-7xl text-terracotta leading-none">
-          {numeral}
-        </p>
-        <p className="mt-2 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-taupe">
-          {eyebrow}
-        </p>
-      </div>
-      <div className="md:col-span-9">
-        <h2 className="font-display text-3xl md:text-5xl leading-tight text-foreground">
-          {title}
-        </h2>
-        {lede && (
-          <p className="mt-3 font-display italic text-lg md:text-xl text-foreground/70 max-w-2xl leading-snug">
-            {lede}
-          </p>
-        )}
-      </div>
-    </header>
-  );
-}
-
-function Rule() {
-  return <hr className="my-16 md:my-20 border-0 border-t border-foreground/15" />;
-}
-
-// ───── Page ──────────────────────────────────────────────────────────────────
-
-export default function CVPage() {
-  return (
-    <div className="min-h-screen bg-cream dark:bg-brown">
-      <Header />
-      <main className="container mx-auto max-w-4xl px-4 py-10 md:py-14">
-        {/* Top runner */}
-        <div className="flex items-center justify-between text-[0.625rem] md:text-xs font-bold uppercase tracking-[0.18em] text-taupe">
-          <span>Curriculum Vitae &middot; Chenliang Tian &middot; WashU</span>
-          <span className="hidden sm:inline">Issue &middot; N&ordm;&nbsp;01</span>
-        </div>
-        <hr className="mt-3 mb-12 border-0 border-t border-foreground/15" />
-
-        {/* Title block */}
-        <section className="mb-16 md:mb-20">
-          <p className="mb-5 text-xs md:text-sm font-bold uppercase tracking-[0.22em] text-terracotta">
-            The Author &middot; A Brief Record &middot; 2026
-          </p>
-          <h1 className="font-display text-5xl sm:text-6xl md:text-7xl leading-[0.95] tracking-tight text-foreground">
-            Chenliang
-            <br />
-            Tian.
-          </h1>
-          <p className="mt-6 font-display italic text-xl md:text-2xl text-terracotta leading-snug max-w-2xl">
-            Ph.D. Student, Computer Science &amp; Engineering &mdash;{" "}
-            <Link
-              href="https://wustl.edu"
-              className="not-italic underline decoration-terracotta/40 underline-offset-[5px] decoration-1 hover:decoration-terracotta"
-            >
-              Washington University in St. Louis
-            </Link>
-            .
-          </p>
-
-          {/* Contact grid */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-y-3 sm:gap-x-8 text-sm text-foreground/85">
-            <div className="flex items-center gap-2">
-              <Mail className="h-4 w-4 shrink-0 text-taupe" />
-              <Link href="mailto:chenliang.t@wustl.edu" className="hover:text-terracotta">
-                chenliang.t@wustl.edu
-              </Link>
-            </div>
-            <div className="flex items-center gap-2">
-              <Phone className="h-4 w-4 shrink-0 text-taupe" />
-              <span>+1 (314) 574-7476</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 shrink-0 text-taupe" />
-              <span>St. Louis, MO 63130</span>
-            </div>
-          </div>
-
-          {/* Download links */}
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-6">
-            <a
-              href="/CV_Chenliang_Tian.pdf"
-              download
-              className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-foreground border-b-2 border-foreground pb-1 transition-colors hover:text-terracotta hover:border-terracotta"
-            >
-              <Download className="h-4 w-4" />
-              Download PDF
-            </a>
-            <a
-              href="/CV_Chenliang_Tian.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-foreground/75 border-b-2 border-foreground/20 pb-1 transition-colors hover:text-terracotta hover:border-terracotta"
-            >
-              <ExternalLink className="h-4 w-4" />
-              View in Browser
-            </a>
-          </div>
-        </section>
-
-        <Rule />
-
-        {/* Research interests */}
-        <section>
-          <ChapterHead
-            numeral="I."
-            eyebrow="Chapter One"
-            title="Research interests."
-            lede="Quantum networking and quantum data centers — distributed routing, scheduling, multipartite entanglement, and the interface between quantum and classical systems."
-          />
-        </section>
-
-        <Rule />
-
-        {/* Education */}
-        <section>
-          <ChapterHead numeral="II." eyebrow="Chapter Two" title="Education." />
-          <ul className="flex flex-col divide-y divide-foreground/10">
-            {education.map((e) => (
-              <li
-                key={`${e.school}-${e.degree}`}
-                className="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8"
-              >
-                <p className="md:col-span-3 text-xs font-bold uppercase tracking-[0.18em] text-taupe">
-                  {e.period}
-                </p>
-                <div className="md:col-span-9">
-                  <h3 className="font-display text-2xl md:text-3xl leading-tight text-foreground">
-                    {e.school}
-                  </h3>
-                  <p className="mt-1 font-display italic text-lg text-terracotta">{e.degree}</p>
-                  <p className="mt-1 text-sm text-taupe">{e.location}</p>
-                  {e.notes && e.notes.length > 0 && (
-                    <ul className="mt-3 list-disc pl-5 space-y-1 text-sm md:text-base text-foreground/85 marker:text-taupe">
-                      {e.notes.map((n) => (
-                        <li key={n}>{n}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <Rule />
-
-        {/* Publications */}
-        <section>
-          <ChapterHead numeral="III." eyebrow="Chapter Three" title="Publications." />
-          <ul className="flex flex-col divide-y divide-foreground/10">
-            {publications.map((p) => (
-              <li key={p.title} className="py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
-                <p className="md:col-span-3 text-xs font-bold uppercase tracking-[0.18em] text-taupe">
-                  {p.year}
-                </p>
-                <div className="md:col-span-9">
-                  <h3 className="font-display text-xl md:text-2xl leading-snug text-foreground">
-                    &ldquo;{p.title}&rdquo;
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-foreground/85">
-                    {renderAuthors(p.authors)}
-                  </p>
-                  <p className="mt-2 font-display italic text-base text-taupe">
-                    {p.venue}
-                    {p.details ? `, ${p.details}` : ""}.
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <Rule />
-
-        {/* Research Experience */}
-        <section>
-          <ChapterHead numeral="IV." eyebrow="Chapter Four" title="Research experience." />
-          <ExperienceList items={research} />
-        </section>
-
-        <Rule />
-
-        {/* Teaching */}
-        <section>
-          <ChapterHead numeral="V." eyebrow="Chapter Five" title="Teaching experience." />
-          <ExperienceList items={teaching} />
-        </section>
-
-        <Rule />
-
-        {/* Industry */}
-        <section>
-          <ChapterHead numeral="VI." eyebrow="Chapter Six" title="Industry experience." />
-          <ExperienceList items={industry} />
-        </section>
-
-        <Rule />
-
-        {/* Awards */}
-        <section>
-          <ChapterHead numeral="VII." eyebrow="Chapter Seven" title="Honors &amp; awards." />
-          <ul className="flex flex-col divide-y divide-foreground/10">
-            {awards.map((a) => (
-              <li
-                key={`${a.name}-${a.detail}`}
-                className="py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8"
-              >
-                <p className="md:col-span-3 text-xs font-bold uppercase tracking-[0.18em] text-taupe">
-                  {a.year}
-                </p>
-                <div className="md:col-span-9">
-                  <p className="font-display text-xl text-foreground">{a.name}</p>
-                  <p className="mt-1 text-sm text-foreground/75">{a.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <Rule />
-
-        {/* Skills + Languages + Memberships — three columns */}
-        <section>
-          <ChapterHead numeral="VIII." eyebrow="Colophon" title="Skills, languages, memberships." />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
-            <div>
-              <p className="eyebrow mb-4">Technical Skills</p>
-              <div className="space-y-4">
-                {Object.entries(skills).map(([category, items]) => (
-                  <div key={category}>
-                    <p className="font-display italic text-base text-terracotta mb-1">
-                      {category}
-                    </p>
-                    <p className="text-sm text-foreground/85 leading-relaxed">
-                      {items.join(" · ")}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <p className="eyebrow mb-4">Languages</p>
-              <ul className="space-y-3">
-                {languages.map((l) => (
-                  <li key={l.name}>
-                    <p className="font-display text-lg text-foreground">{l.name}</p>
-                    <p className="text-xs italic text-taupe">{l.level}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="eyebrow mb-4">Memberships</p>
-              <ul className="space-y-3 text-sm text-foreground/85">
-                {memberships.map((m) => (
-                  <li key={m} className="font-display italic text-base">
-                    {m}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <hr className="mt-20 mb-8 border-0 border-t border-foreground/15" />
-        <p className="text-center text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-taupe">
-          End of Document &middot; Last Updated May 2026
-        </p>
-      </main>
-    </div>
-  );
-}
-
+const sectionTitles = {
+  interests: "Research interests",
+  education: "Education",
+  publications: "Publications",
+  research: "Research experience",
+  teaching: "Teaching experience",
+  industry: "Industry experience",
+  honors: "Honors & awards",
+  skills: "Skills, languages, memberships",
+};
 function ExperienceList({ items }: { items: Experience[] }) {
   return (
-    <ul className="flex flex-col divide-y divide-foreground/10">
+    <ul>
       {items.map((j) => (
-        <li key={j.title} className="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
-          <p className="md:col-span-3 text-xs font-bold uppercase tracking-[0.18em] text-taupe">
-            {j.period}
-          </p>
-          <div className="md:col-span-9">
-            <h3 className="font-display text-2xl leading-tight text-foreground">{j.title}</h3>
-            <p className="mt-1 font-display italic text-base text-terracotta">{j.org}</p>
-            <ul className="mt-3 list-disc pl-5 space-y-2 text-sm md:text-base text-foreground/85 marker:text-taupe">
+        <li key={j.title}>
+          <p>{j.period}</p>
+          <div>
+            <h3>{j.title}</h3>
+            <p>{j.org}</p>
+            <ul>
               {j.bullets.map((b) => (
                 <li key={b}>{b}</li>
               ))}
@@ -485,5 +231,205 @@ function ExperienceList({ items }: { items: Experience[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+export default function CVPage() {
+  return (
+    <AcademicPage current="CV">
+      <section className="cvhero">
+        <div>
+          <p className="kicker">
+            <span className="thread"></span>Chenliang Tian
+          </p>
+          <h1>Curriculum vitae</h1>
+          <p className="role">
+            Ph.D. Student, Computer Science &amp; Engineering
+          </p>
+          <p className="affil">
+            <InkIcon name="building" />
+            <a href="https://wustl.edu">Washington University in St. Louis</a>
+          </p>
+          <div className="contact">
+            <a href="mailto:chenliang.t@wustl.edu">
+              <InkIcon name="mail" />
+              chenliang.t@wustl.edu
+            </a>
+            <a href="tel:+13145747476">
+              <InkIcon name="phone" />
+              +1 (314) 574-7476
+            </a>
+            <span>
+              <InkIcon name="pin" />
+              St. Louis, MO 63130
+            </span>
+          </div>
+          <div className="actions">
+            <a className="btn primary" href="/CV_Chenliang_Tian.pdf" download>
+              <InkIcon name="pdf" />
+              Download PDF
+            </a>
+            <a
+              className="btn"
+              href="/CV_Chenliang_Tian.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              <InkIcon name="file" />
+              View in browser
+            </a>
+          </div>
+        </div>
+        <div className="cv-art">
+          <InkArt name="judge" alt="The cat judge reviewing a paper" />
+        </div>
+      </section>
+      <InkRule />
+      <div className="cv-grid">
+        <aside className="index">
+          <h2>On this page</h2>
+          <div>
+            {Object.entries(sectionTitles).map(([id, title]) => (
+              <a key={id} href={`#${id}`}>
+                {title}
+              </a>
+            ))}
+          </div>
+        </aside>
+        <div>
+          <section className="record interests" id="interests">
+            <header>
+              <h2>{sectionTitles.interests}</h2>
+            </header>
+            <p>
+              Quantum networking and quantum data centers — distributed routing,
+              scheduling, multipartite entanglement, and the interface between
+              quantum and classical systems.
+            </p>
+          </section>
+          <section className="record education" id="education">
+            <header>
+              <h2>{sectionTitles.education}</h2>
+            </header>
+            <ul>
+              {education.map((e) => (
+                <li key={`${e.school}-${e.degree}`}>
+                  <p>{e.period}</p>
+                  <div>
+                    <h3>{e.school}</h3>
+                    <p>{e.degree}</p>
+                    <p>{e.location}</p>
+                    {e.notes && e.notes.length > 0 && (
+                      <ul>
+                        {e.notes.map((n) => (
+                          <li key={n}>{n}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="record publications" id="publications">
+            <header>
+              <h2>{sectionTitles.publications}</h2>
+              <InkArt name="detective" />
+            </header>
+            <p className="scholar-link">
+              <a href="https://scholar.google.com/citations?user=py0mjcEAAAAJ&amp;hl=en">
+                Google Scholar profile
+              </a>
+            </p>
+            <ul>
+              {publications.map((paper) => (
+                <li key={paper.url}>
+                  <p>{paper.date}</p>
+                  <div>
+                    <h3>
+                      <a href={paper.url}>{paper.title}</a>
+                    </h3>
+                    <p>{renderAuthors(paper.authors)}</p>
+                    <p>{paper.citation}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="record research" id="research">
+            <header>
+              <h2>{sectionTitles.research}</h2>
+              <InkArt name="routing" />
+            </header>
+            <ExperienceList items={research} />
+          </section>
+          <section className="record teaching" id="teaching">
+            <header>
+              <h2>{sectionTitles.teaching}</h2>
+              <InkArt name="teaching" />
+            </header>
+            <ExperienceList items={teaching} />
+          </section>
+          <section className="record industry" id="industry">
+            <header>
+              <h2>{sectionTitles.industry}</h2>
+            </header>
+            <ExperienceList items={industry} />
+          </section>
+          <section className="record honors" id="honors">
+            <header>
+              <h2>{sectionTitles.honors}</h2>
+            </header>
+            <ul>
+              {awards.map((a) => (
+                <li key={`${a.name}-${a.detail}`}>
+                  <p>{a.year}</p>
+                  <div>
+                    <p>{a.name}</p>
+                    <p>{a.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="record skills" id="skills">
+            <header>
+              <h2>{sectionTitles.skills}</h2>
+            </header>
+            <div>
+              <div>
+                <p>Technical Skills</p>
+                <div>
+                  {Object.entries(skills).map(([category, items]) => (
+                    <div key={category}>
+                      <p>{category}</p>
+                      <p>{items.join(" · ")}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p>Languages</p>
+                <ul>
+                  {languages.map((l) => (
+                    <li key={l.name}>
+                      <p>{l.name}</p>
+                      <p>{l.level}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p>Memberships</p>
+                <ul>
+                  {memberships.map((m) => (
+                    <li key={m}>{m}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </AcademicPage>
   );
 }
