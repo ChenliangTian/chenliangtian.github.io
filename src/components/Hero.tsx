@@ -144,8 +144,8 @@ export function Hero() {
             <dd>Multi-tenant quantum networks and quantum data centers.</dd>
           </dl>
           <div className="textlinks">
-            <Link href="/research">View the Research</Link>
-            <Link href="/research#quantum">Discover the Protocols</Link>
+            <Link href="/cv#publications">View the Research</Link>
+            <Link href="/cv#research">Discover the Protocols</Link>
           </div>
         </section>
       </div>
