@@ -59,18 +59,11 @@ export function AcademicPage({
         {children}
       </main>
       <footer className="wrap footer">
-        <div>
-          <InkIcon name="atom" /> Chenliang Tian
-        </div>
         <a className="github" href="https://github.com/ChenliangTian">
           <InkIcon name="github" />
           GitHub
         </a>
-        <span>
-          {current === "CV"
-            ? "Last updated December 2026"
-            : "McKelvey School of Engineering · St. Louis"}
-        </span>
+        {current === "CV" && <span>Last updated December 2026</span>}
       </footer>
     </div>
   );

@@ -11,12 +11,6 @@
 .ink-site .record li ul {
   list-style: disc;
 }
-.ink-site .signature img {
-  height: 50px;
-}
-.ink-site .home-block h3 {
-  font-weight: 700;
-}
 @font-face {
   font-family: InkInter;
   src: url(/assets/ink-fonts/Inter.woff) format("woff");
@@ -401,46 +395,34 @@
   letter-spacing: -0.055em;
   line-height: 1.15;
 }
-.ink-site .home-block > p,
+.ink-site .bio p,
 .ink-site .record > p {
   color: #353535;
 }
 .ink-site .home-block p a {
   font-weight: 570;
 }
-.ink-site .home-block h3 {
-  font-size: 1.15rem;
-  margin: 0 0 4px;
-  letter-spacing: -0.025em;
-}
-.ink-site .signature {
+.ink-site .bio {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 23px;
+  align-items: flex-start;
+  gap: 16px;
 }
-.ink-site .signature img {
+.ink-site .bio img {
+  flex: none;
+  width: 56px;
+  height: 56px;
   object-fit: cover;
   object-position: 50% 34%;
   border-radius: 50%;
   filter: grayscale(1);
   border: 1px solid;
 }
-.ink-site .signature b,
-.ink-site .signature small {
-  display: block;
-}
-.ink-site .signature b {
-  font-size: 0.94rem;
-}
-.ink-site .signature small {
-  line-height: 1.45;
-  font-size: 0.78rem;
-  color: var(--muted);
+.ink-site .bio p + p {
+  margin-top: 0.7em;
 }
 .ink-site .research dl {
   display: grid;
-  grid-template-columns: 60px 1fr;
+  grid-template-columns: max-content 1fr;
   align-items: baseline;
   column-gap: 13px;
   row-gap: 9px;
@@ -470,16 +452,6 @@
   gap: 16px;
   border-top: 1px solid #9a9895;
   font-size: 0.84rem;
-}
-.ink-site .footer div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-}
-.ink-site .footer div svg {
-  width: 23px;
-  height: 23px;
 }
 .ink-site .footer span {
   font: 400 0.78rem/1.5 var(--mono);

@@ -100,10 +100,7 @@ const education: Education[] = [
     location: "St. Louis, MO, USA",
     degree: "Ph.D. in Computer Science & Engineering",
     period: "Aug. 2025 – Present",
-    notes: [
-      "Advisor: Prof. Raj Jain",
-      "Research focus: Quantum networking, entanglement distribution, multi-tenant quantum systems",
-    ],
+    notes: ["Advisor: Prof. Raj Jain"],
   },
   {
     school: "Washington University in St. Louis",
@@ -116,7 +113,6 @@ const education: Education[] = [
     location: "Macao SAR, China",
     degree: "B.Sc. in Computing",
     period: "Sep. 2018 – Jun. 2022",
-    notes: ["Ranking: Top 2 of 60"],
   },
 ];
 
@@ -301,9 +297,9 @@ export default function CVPage() {
               <h2>{sectionTitles.interests}</h2>
             </header>
             <p>
-              Quantum networking and quantum data centers — distributed routing,
-              scheduling, multipartite entanglement, and the interface between
-              quantum and classical systems.
+              Distributed routing for multipartite entanglement in multi-tenant
+              quantum networks, scheduling in quantum data centers, and the
+              interface between quantum and classical systems.
             </p>
           </section>
           <section className="record education" id="education">

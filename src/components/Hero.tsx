@@ -48,12 +48,10 @@ export function Hero() {
             <InkIcon name="building" />
             <a href="https://wustl.edu">Washington University in St. Louis</a>
           </p>
-          <div className="lede">
-            <p>
-              A PhD student writing about the future of networks — where quantum
-              and classical systems meet.
-            </p>
-          </div>
+          <p className="lede">
+            How can quantum devices share entanglement and compute together
+            across a network?
+          </p>
           <div className="actions">
             <Link className="btn primary" href="/cv">
               <InkIcon name="file" />
@@ -111,28 +109,23 @@ export function Hero() {
             <InkArt name="desk" alt="Schrödinger at his desk" />
             <h2>About me</h2>
           </div>
-          <p>
-            I am a Ph.D. student in Computer Science &amp; Engineering at{" "}
-            <a href="https://wustl.edu">Washington University in St. Louis</a>,
-            advised by{" "}
-            <a href="https://www.cse.wustl.edu/~jain/">Prof. Raj Jain</a>. My
-            research explores the space between advanced networking systems and
-            emerging computation models, currently focused on quantum networking
-            — how future quantum devices might connect, share entanglement, and
-            collaborate across a network.
-          </p>
-          <div className="signature">
+          <div className="bio">
             <Image
               src="/images/profile.jpeg"
-              alt="The author, on campus."
-              width="50"
-              height="50"
+              alt="Chenliang Tian on campus"
+              width={56}
+              height={56}
             />
             <div>
-              <b>Chenliang Tian</b>
-              <small>
-                Ph.D. Student · McKelvey School of Engineering · St. Louis
-              </small>
+              <p>
+                I work with my advisor,{" "}
+                <a href="https://www.cse.wustl.edu/~jain/">Prof. Raj Jain</a>,
+                at the McKelvey School of Engineering.
+              </p>
+              <p>
+                I studied computing at Macao Polytechnic University before
+                earning my master’s in computer science at WashU.
+              </p>
             </div>
           </div>
         </section>
@@ -141,16 +134,13 @@ export function Hero() {
             <InkArt name="scientist" alt="The cat scientist at the lab bench" />
             <h2>Research interests</h2>
           </div>
-          <h3>Quantum networking.</h3>
-          <p>
-            How future quantum devices might connect, share entanglement, and
-            collaborate across a network.
-          </p>
           <dl>
-            <dt>Method</dt>
-            <dd>Distributed routing, asynchronous protocols, scheduling.</dd>
-            <dt>Setting</dt>
-            <dd>Multi-tenant quantum networks and quantum data centers.</dd>
+            <dt>Routing</dt>
+            <dd>I design distributed, asynchronous protocols for delivering
+              entanglement in multi-tenant quantum networks.</dd>
+            <dt>Scheduling</dt>
+            <dd>I study how to allocate quantum memory and processors among
+              jobs in quantum data centers.</dd>
           </dl>
           <div className="textlinks">
             <Link href="/cv#publications">View the Research</Link>
