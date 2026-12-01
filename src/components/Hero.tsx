@@ -14,8 +14,14 @@ export function Hero() {
             Shut up and{" "}
             <del aria-hidden="true">
               calculate!
-              <svg viewBox="0 0 100 14" preserveAspectRatio="none" fill="none"
-                stroke="currentColor" strokeLinecap="round" aria-hidden="true">
+              <svg
+                viewBox="0 0 100 14"
+                preserveAspectRatio="none"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
                 <path d="M2 10 Q39 7 98 3" strokeWidth="2.8" />
                 <path d="M94 6 Q59 6 8 12" strokeWidth="1.6" />
               </svg>
@@ -41,16 +47,31 @@ export function Hero() {
               </svg>
             </span>
           </h1>
-          <p className="role">
-            Ph.D. Student in Computer Science &amp; Engineering
-          </p>
-          <p className="affil">
-            <InkIcon name="building" />
-            <a href="https://wustl.edu">Washington University in St. Louis</a>
-          </p>
+          <div className="hero-identity">
+            <Image
+              className="portrait"
+              src="/images/profile.jpeg"
+              alt="Chenliang Tian on campus"
+              width={66}
+              height={66}
+            />
+            <div>
+              {" "}
+              <p className="role">
+                Ph.D. Student in Computer Science &amp; Engineering
+              </p>
+              <p className="affil">
+                <InkIcon name="building" />
+                <a href="https://wustl.edu">
+                  Washington University in St. Louis
+                </a>
+              </p>
+            </div>
+          </div>
           <p className="lede">
-            How can quantum devices share entanglement and compute together
-            across a network?
+            I design routing protocols for quantum networks and study how
+            quantum data centers schedule jobs when several users need the same
+            resources.
           </p>
           <div className="actions">
             <Link className="btn primary" href="/cv">
@@ -103,49 +124,116 @@ export function Hero() {
         </figure>
       </section>
       <InkRule />
-      <div className="home-grid">
-        <section className="home-block">
-          <div className="block-head">
-            <InkArt name="desk" alt="Schrödinger at his desk" />
-            <h2>About me</h2>
+      <div className="home-story">
+        <section className="background" aria-labelledby="bio-title">
+          <div className="about-head">
+            <InkArt name="desk" />
+            <h2 id="bio-title">About me</h2>
           </div>
-          <div className="bio">
-            <Image
-              src="/images/profile.jpeg"
-              alt="Chenliang Tian on campus"
-              width={56}
-              height={56}
-            />
+          <div className="about-copy">
             <div>
               <p>
-                I work with my advisor,{" "}
-                <a href="https://www.cse.wustl.edu/~jain/">Prof. Raj Jain</a>,
-                at the McKelvey School of Engineering.
+                I work with{" "}
+                <a href="https://www.cse.wustl.edu/~jain/">Prof. Raj Jain</a> at
+                the McKelvey School of Engineering. I earned my bachelor’s in
+                computing at Macao Polytechnic University and my master’s in
+                computer science at WashU.
               </p>
               <p>
-                I studied computing at Macao Polytechnic University before
-                earning my master’s in computer science at WashU.
+                At WashU, I’ve also been a teaching assistant for{" "}
+                <em>Introduction to Artificial Intelligence</em> and{" "}
+                <em>Computer Architecture</em>.
               </p>
             </div>
           </div>
         </section>
-        <section className="home-block research">
-          <div className="block-head">
-            <InkArt name="scientist" alt="The cat scientist at the lab bench" />
-            <h2>Research interests</h2>
+        <section className="selected" aria-labelledby="selected-title">
+          <div className="section-head">
+            <h2 id="selected-title">Selected research</h2>
+            <Link href="/cv#publications">All publications ↗</Link>
           </div>
-          <dl>
-            <dt>Routing</dt>
-            <dd>I design distributed, asynchronous protocols for delivering
-              entanglement in multi-tenant quantum networks.</dd>
-            <dt>Scheduling</dt>
-            <dd>I study how to allocate quantum memory and processors among
-              jobs in quantum data centers.</dd>
-          </dl>
-          <div className="textlinks">
-            <Link href="/cv#publications">View the Research</Link>
-            <Link href="/cv#research">Discover the Protocols</Link>
+          <article className="feature">
+            <header className="feature-heading">
+              <p className="meta">
+                IEEE Transactions on Quantum Engineering · 2026
+              </p>
+              <h3>Q-REFINE</h3>
+            </header>
+            <div className="feature-copy">
+              <p>
+                Which hardware upgrade would help a quantum data center serve
+                more requests at the required fidelity? We built Q-REFINE to
+                test how physical components interact, using discrete-event
+                simulations across five network topologies.
+              </p>
+              <p>
+                Of the factors we tested, photon-pair emission efficiency had
+                the largest effect: the higher of the two tested levels yielded
+                8.4–9.5 times the completion rate of the lower level.
+              </p>
+              <a
+                className="citation"
+                href="https://doi.org/10.1109/TQE.2026.3744686"
+              >
+                Q-REFINE: A Quantum Datacenter Design Optimization Framework
+              </a>
+            </div>
+          </article>
+          <div className="briefs">
+            <article>
+              <p className="meta">Entanglement routing · ICR 2026</p>
+              <h3>Who gets the link?</h3>
+              <p>
+                I designed RADAR-Q to account for available resources when
+                several users request entanglement across the same network.
+                Under contention, it improved both throughput and fairness
+                across users.
+              </p>
+              <a
+                className="citation"
+                href="https://doi.org/10.1007/978-3-032-32636-2_41"
+              >
+                RADAR-Q: Resource-Aware Distributed Asynchronous Routing for
+                Entanglement Distribution in Multi-Tenant Quantum Networks
+              </a>
+            </article>
+            <article>
+              <p className="meta">Multipartite entanglement · CCWC 2026</p>
+              <h3>Connecting three parties</h3>
+              <p>
+                I developed an asynchronous tree-based protocol to distribute
+                entanglement among three parties. As coherence times increased,
+                it delivered entanglement at higher rates than synchronous
+                baselines and wasted less of it.
+              </p>
+              <a
+                className="citation"
+                href="https://doi.org/10.1109/CCWC67433.2026.11393739"
+              >
+                Asynchronous Routing for Multipartite Entanglement in Quantum
+                Networks
+              </a>
+            </article>
+            <article>
+              <p className="meta">Quantum data centers · QCE 2025</p>
+              <h3>Scheduling across tenants</h3>
+              <p>
+                Distributed quantum jobs draw on two shared resources: quantum
+                memory and processing units. My collaborators and I studied how
+                a data center can allocate both when jobs from multiple tenants
+                compete for capacity.
+              </p>
+              <a
+                className="citation"
+                href="https://doi.org/10.1109/QCE65121.2025.10392"
+              >
+                Effective Scheduling for Quantum Data Centers
+              </a>
+            </article>
           </div>
+          <Link className="experience-link" href="/cv#research">
+            Research experience in my CV ↗
+          </Link>
         </section>
       </div>
     </AcademicPage>
