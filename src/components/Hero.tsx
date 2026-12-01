@@ -10,8 +10,17 @@ export function Hero() {
     <AcademicPage current="Home">
       <section className="hero">
         <div>
-          <p className="kicker">
-            <span className="thread"></span>Quantum networking
+          <p className="hero-motto">
+            Shut up and{" "}
+            <del aria-hidden="true">
+              calculate!
+              <svg viewBox="0 0 100 14" preserveAspectRatio="none" fill="none"
+                stroke="currentColor" strokeLinecap="round" aria-hidden="true">
+                <path d="M2 10 Q39 7 98 3" strokeWidth="2.8" />
+                <path d="M94 6 Q59 6 8 12" strokeWidth="1.6" />
+              </svg>
+            </del>{" "}
+            <ins>simulate!</ins>
           </p>
           <h1>
             Chenliang{" "}

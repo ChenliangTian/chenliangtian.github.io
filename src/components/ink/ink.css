@@ -158,6 +158,31 @@
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
+.ink-site .hero-motto {
+  font: 500 clamp(0.8125rem, 3.5vw, 1rem)/1.6 var(--mono);
+}
+.ink-site .hero-motto del {
+  display: inline-block;
+  position: relative;
+  color: var(--muted);
+  text-decoration: none;
+}
+.ink-site .hero-motto svg {
+  position: absolute;
+  left: -3%;
+  top: 28%;
+  width: 106%;
+  height: 43%;
+  color: var(--ink);
+  pointer-events: none;
+}
+.ink-site .hero-motto ins {
+  display: inline-block;
+  margin-left: 0.14em;
+  transform: rotate(-4deg);
+  font: 700 1.5em/1 var(--hand);
+  text-decoration: none;
+}
 .ink-site .thread {
   width: 40px;
   height: 2px;
