@@ -147,16 +147,19 @@ export function Hero() {
           <div className="about-copy">
             <div>
               <p>
-                I work with{" "}
-                <a href="https://www.cse.wustl.edu/~jain/">Prof. Raj Jain</a> at
-                the McKelvey School of Engineering. I earned my bachelor’s in
-                computing at Macao Polytechnic University and my master’s in
-                computer science at WashU.
+                I am a second-year Ph.D. student in Computer Science at{" "}
+                <a href="https://washu.edu/">
+                  Washington University in St. Louis
+                </a>
+                . My advisor is{" "}
+                <a href="https://www.cse.wustl.edu/~jain/">Prof. Raj Jain</a>. I
+                earned my bachelor’s in computing at Macao Polytechnic
+                University and my master’s in computer science at WashU.
               </p>
               <p>
-                At WashU, I’ve also been a teaching assistant for{" "}
-                <em>Introduction to Artificial Intelligence</em> and{" "}
-                <em>Computer Architecture</em>.
+                At the McKelvey School of Engineering, I’ve also been a teaching
+                assistant for <em>Introduction to Artificial Intelligence</em>{" "}
+                and <em>Computer Architecture</em>.
               </p>
             </div>
           </div>
