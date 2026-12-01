@@ -82,6 +82,20 @@ export function Hero() {
               <InkIcon name="mail" />
               Write to me
             </a>
+            <a
+              className="btn"
+              href="https://scholar.google.com/citations?user=py0mjcEAAAAJ&amp;hl=en"
+            >
+              <InkIcon name="scholar" />
+              Google Scholar
+            </a>
+            <a
+              className="btn"
+              href="https://www.linkedin.com/in/chenliang-tian"
+            >
+              <InkIcon name="linkedin" />
+              LinkedIn
+            </a>
           </div>
         </div>
         <figure className="experiment">

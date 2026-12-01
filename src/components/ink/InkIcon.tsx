@@ -53,6 +53,14 @@ const glyphs = {
       <path d="m4 7 8 6 8-6" />
     </>
   ),
+  scholar: <path d="M2 9l10-5 10 5-10 5Zm4 2v5q6 5 12 0v-5m4-2v7" />,
+  linkedin: (
+    <>
+      <rect x="2" y="2" width="20" height="20" rx="3" />
+      <circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none" />
+      <path d="M7.5 11v6.5m4-6.5v6.5m0-3.5c0-4 6-4 6 0v3.5" />
+    </>
+  ),
   phone: (
     <>
       <path d="m5 3 3 0 2 5-2.2 2c1 2.8 4 5.5 6.8 6.8l2-2.3 4.4 2v3q0 2-2 2C12 22 2 12 2 5q0-2 3-2Z" />
